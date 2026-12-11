@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Virtual Qhapaq Ñan | Cultura & Lectura</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Cinzel para detalles culturales -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cultural: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        peruBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#0D3B66',
+                            950: '#082542',
+                        },
+                        peruGold: {
+                            300: '#F4D35E',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN PRINCIPAL (DESKTOP & MÓVIL) ==================== -->
+    <header class="sticky top-0 z-40 bg-peruBlue-900 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Cultural -->
+                <div id="logoResetBtn" class="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-peruGold-400 text-peruBlue-950 flex items-center justify-center shadow-md font-extrabold text-lg sm:text-xl">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <div>
+                        <span class="font-cultural font-bold text-base sm:text-xl tracking-wide text-white block leading-none">
+                            QHAPAQ <span class="text-peruGold-400">LIBROS</span>
+                        </span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-blue-200 font-medium">Biblioteca Virtual del Perú</span>
+                    </div>
+                </div>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-2 lg:gap-3">
+                    <button id="navCatalogBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-blue-100 hover:bg-peruBlue-800 hover:text-white transition flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-peruGold-400"></i>
+                        <span>Catálogo</span>
+                    </button>
+
+                    <button id="navGenresBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-blue-100 hover:bg-peruBlue-800 hover:text-white transition flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-peruGold-400"></i>
+                        <span>Géneros</span>
+                    </button>
+
+                    <!-- Botón Subir PDF/Link: Visible SOLO para Administrador -->
+                    <button id="navUploadBtn" class="hidden px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-peruGold-300"></i>
+                        <span>Subir Libro</span>
+                    </button>
+
+                    <!-- Estado Firebase -->
+                    <div class="hidden lg:flex px-3 py-2 rounded-lg text-xs font-semibold bg-peruBlue-950/80 border border-emerald-500/50 text-emerald-300 items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>biblio-30d93</span>
+                    </div>
+
+                    <!-- Estado de Usuario / Botón Iniciar Sesión Desktop -->
+                    <div id="userAuthContainer" class="flex items-center"></div>
+
+                    <!-- Menú Desplegable MINEDU -->
+                    <div class="relative ml-1" id="mineduDropdownWrapper">
+                        <button id="mineduMenuBtn" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-peruGold-400 hover:bg-peruGold-300 text-peruBlue-950 shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-landmark"></i>
+                            <span>MINEDU</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform" id="mineduChevron"></i>
+                        </button>
+                        <div id="mineduDropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border-2 border-peruGold-400 py-2 z-50 text-peruBlue-900">
+                            <div class="px-4 py-2 border-b border-slate-100">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-peruBlue-600">Portales Oficiales Activos</span>
+                            </div>
+                            <a href="https://repositorio.minedu.gob.pe/" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 px-4 py-3 hover:bg-peruBlue-50 transition">
+                                <i class="fa-solid fa-book-atlas text-peruGold-500 mt-1"></i>
+                                <div>
+                                    <p class="text-xs font-extrabold text-peruBlue-900">Repositorio Institucional MINEDU</p>
+                                    <p class="text-[11px] text-slate-500">Textos escolares y PDFs oficiales</p>
+                                </div>
+                            </a>
+                            <a href="https://www.perueduca.pe/" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 px-4 py-3 hover:bg-peruBlue-50 transition">
+                                <i class="fa-solid fa-laptop-code text-peruBlue-700 mt-1"></i>
+                                <div>
+                                    <p class="text-xs font-extrabold text-peruBlue-900">Plataforma PerúEduca</p>
+                                    <p class="text-[11px] text-slate-500">Recursos digitales y biblioteca educativa</p>
+                                </div>
+                            </a>
+                            <a href="https://www.gob.pe/minedu" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 px-4 py-3 hover:bg-peruBlue-50 transition">
+                                <i class="fa-solid fa-building-columns text-amber-600 mt-1"></i>
+                                <div>
+                                    <p class="text-xs font-extrabold text-peruBlue-900">Portal Oficial Gob.pe / MINEDU</p>
+                                    <p class="text-[11px] text-slate-500">Ministerio de Educación del Perú</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Controles Móviles (Celulares) -->
+                <div class="flex md:hidden items-center gap-1.5">
+                    <div id="mobileAuthContainer" class="flex items-center"></div>
+                    <button id="mobileMenuToggleBtn" aria-label="Abrir menú" class="p-2 rounded-xl bg-peruBlue-800 text-peruGold-400 hover:bg-peruBlue-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Desplegable Móvil para Celulares -->
+        <div id="mobileMenuPanel" class="hidden md:hidden bg-peruBlue-950 border-t border-blue-800 px-4 pt-3 pb-5 space-y-2.5 shadow-2xl">
+            <button id="mobileCatalogBtn" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-peruBlue-800 flex items-center gap-2.5">
+                <i class="fa-solid fa-book-open text-peruGold-400 w-5"></i> Catálogo Completo
+            </button>
+            <button id="mobileGenresBtn" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-blue-100 hover:bg-peruBlue-800 flex items-center gap-2.5">
+                <i class="fa-solid fa-layer-group text-peruGold-400 w-5"></i> Filtrar por Géneros
+            </button>
+            <!-- Botón Admin en Celular -->
+            <button id="mobileUploadBtn" class="hidden w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white flex items-center gap-2.5 shadow">
+                <i class="fa-solid fa-cloud-arrow-up text-peruGold-300 w-5"></i> Subir Libro (Admin)
+            </button>
+            <div class="pt-2 border-t border-blue-800/80 space-y-1">
+                <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-peruGold-400">Portales Oficiales MINEDU</p>
+                <a href="https://repositorio.minedu.gob.pe/" target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2 rounded-lg text-xs font-medium text-blue-100 hover:bg-peruBlue-800">
+                    <i class="fa-solid fa-landmark text-peruGold-400 mr-2"></i>Repositorio Institucional MINEDU
+                </a>
+                <a href="https://www.perueduca.pe/" target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2 rounded-lg text-xs font-medium text-blue-100 hover:bg-peruBlue-800">
+                    <i class="fa-solid fa-laptop-code text-peruGold-400 mr-2"></i>Plataforma PerúEduca
+                </a>
+                <a href="https://www.gob.pe/minedu" target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2 rounded-lg text-xs font-medium text-blue-100 hover:bg-peruBlue-800">
+                    <i class="fa-solid fa-building-columns text-peruGold-400 mr-2"></i>Portal Gob.pe / MINEDU
+                </a>
+            </div>
+        </div>
+
+        <div class="inca-border w-full"></div>
+    </header>
+
+    <!-- ==================== HERO & BUSCADOR ESTILO TMO ==================== -->
+    <section class="relative bg-gradient-to-br from-peruBlue-900 via-peruBlue-800 to-peruBlue-950 text-white py-7 sm:py-12 overflow-hidden shadow-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-peruBlue-950/80 border border-peruGold-400/40 text-peruGold-300 text-[11px] sm:text-xs font-semibold mb-3">
+                    <i class="fa-solid fa-sun"></i> Saber Ancestral y Conocimiento Digital
+                </div>
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                    Explora, lee y marca tus obras en <span class="text-peruGold-400">PDF y Web</span>
+                </h1>
+                <p class="mt-2.5 text-xs sm:text-base text-blue-100 max-w-2xl leading-relaxed">
+                    Inspirada en las culturas Chavín, Nazca, Paracas, Moche e Inca. Lee los 20 clásicos peruanos online, marca tus lecturas estilo TuMangaOnline o ingresa al MINEDU.
+                </p>
+            </div>
+
+            <div class="mt-5 sm:mt-7 bg-white p-2 rounded-2xl shadow-xl max-w-4xl flex flex-col sm:flex-row gap-2 border-2 border-peruGold-400">
+                <div class="relative flex-grow flex items-center">
+                    <i class="fa-solid fa-magnifying-glass text-peruBlue-800 ml-3 text-base sm:text-lg"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por título, autor o cultura..." 
+                           class="w-full pl-2.5 pr-3 py-2.5 text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none text-sm font-medium">
+                </div>
+                <div class="flex gap-2">
+                    <select id="sortSelect" class="w-full sm:w-auto px-3 py-2.5 rounded-xl bg-slate-100 text-peruBlue-900 font-semibold text-xs sm:text-sm border border-slate-200 focus:outline-none cursor-pointer">
+                        <option value="newest">Más recientes</option>
+                        <option value="rating">Mejor valorados ★</option>
+                        <option value="title">A - Z</option>
+                        <option value="popular">Más leídos</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO PRINCIPAL ==================== -->
+    <main id="catalogSection" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div id="categoriesBar" class="mb-6 sm:mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-peruBlue-900 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-peruGold-400 inline-block rotate-45"></span>
+                    Géneros Literarios
+                </h2>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <span id="readProgressBadge" class="text-[11px] sm:text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-eye mr-1"></i>Leídos: 0
+                    </span>
+                    <span id="resultsCount" class="text-[11px] sm:text-xs font-semibold bg-peruBlue-100 text-peruBlue-900 px-2.5 py-1 rounded-full">
+                        20 libros
+                    </span>
+                </div>
+            </div>
+
+            <!-- Barra de géneros adaptada a móvil (deslizable horizontalmente en celulares) -->
+            <div class="flex overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap gap-2 no-scrollbar" id="categoryPills">
+                <button data-cat="Todos" class="cat-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-peruBlue-900 text-peruGold-400 shadow-sm transition">Todos</button>
+                <button data-cat="Novela" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-peruBlue-900 hover:bg-peruBlue-50 transition">Novela</button>
+                <button data-cat="Indigenismo" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-peruBlue-900 hover:bg-peruBlue-50 transition">Indigenismo</button>
+                <button data-cat="Poesía" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-peruBlue-900 hover:bg-peruBlue-50 transition">Poesía</button>
+                <button data-cat="Cuento" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-peruBlue-900 hover:bg-peruBlue-50 transition">Cuento</button>
+                <button data-cat="Historia y Ensayo" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-peruBlue-900 hover:bg-peruBlue-50 transition">Historia y Ensayo</button>
+                <button data-cat="Thriller" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-peruBlue-900 hover:bg-peruBlue-50 transition">Thriller</button>
+                <button data-cat="Leídos" class="cat-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition">
+                    <i class="fa-solid fa-eye mr-1"></i> Mis Leídos
+                </button>
+            </div>
+        </div>
+
+        <div id="booksGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-6"></div>
+    </main>
+
+    <!-- ==================== MODAL SUBIR LIBRO (ARCHIVO O LINK WEB - SOLO ADMIN) ==================== -->
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden bg-peruBlue-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border-2 border-peruGold-400 my-auto">
+            <div class="bg-peruBlue-900 px-5 py-4 flex items-center justify-between text-white">
+                <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-peruGold-400"></i> Panel Admin: Publicar Libro
+                </h3>
+                <button id="closeUploadModalBtn" class="w-8 h-8 rounded-lg bg-peruBlue-800 hover:bg-red-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="uploadForm" class="p-4 sm:p-6 space-y-4">
+                <!-- Selector Fuente del Libro: Archivo PDF Local o Link Web -->
+                <div class="bg-peruBlue-50/70 p-3.5 rounded-xl border border-peruBlue-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold uppercase text-peruBlue-900">1. Fuente del Libro (PDF o Web) *</label>
+                        <div class="flex rounded-lg overflow-hidden border border-peruBlue-300 text-[11px] font-bold">
+                            <button type="button" id="bookSourceFileBtn" class="px-2.5 py-1 bg-peruBlue-900 text-peruGold-400">Archivo PDF</button>
+                            <button type="button" id="bookSourceLinkBtn" class="px-2.5 py-1 bg-white text-peruBlue-900">Link Web</button>
+                        </div>
+                    </div>
+                    <div id="bookFileWrapper">
+                        <input id="pdfFileInput" type="file" accept="application/pdf" class="w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-peruBlue-900 file:text-peruGold-400">
+                    </div>
+                    <div id="bookLinkWrapper" class="hidden">
+                        <input type="url" id="bookExternalUrlInput" placeholder="https://ejemplo.com/libro.pdf o enlace de lectura" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    </div>
+                </div>
+
+                <!-- Selector Portada: Imagen desde Dispositivo o Link Web -->
+                <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold uppercase text-peruBlue-900">2. Portada del Libro (Opcional)</label>
+                        <div class="flex rounded-lg overflow-hidden border border-amber-300 text-[11px] font-bold">
+                            <button type="button" id="coverSourceLinkBtn" class="px-2.5 py-1 bg-peruBlue-900 text-peruGold-400">Link Imagen</button>
+                            <button type="button" id="coverSourceFileBtn" class="px-2.5 py-1 bg-white text-peruBlue-900">Foto Dispositivo</button>
+                        </div>
+                    </div>
+                    <div id="coverLinkWrapper">
+                        <input type="url" id="bookCoverInput" placeholder="https://ejemplo.com/portada.jpg" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    </div>
+                    <div id="coverFileWrapper" class="hidden">
+                        <input id="coverImageFileInput" type="file" accept="image/*" class="w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-peruGold-400 file:text-peruBlue-950">
+                    </div>
+                </div>
+
+                <!-- Datos Bibliográficos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="bookTitleInput" required placeholder="Título del libro *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input type="text" id="bookAuthorInput" required placeholder="Autor *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select id="bookCategoryInput" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Novela">Novela</option>
+                        <option value="Indigenismo">Indigenismo</option>
+                        <option value="Poesía">Poesía</option>
+                        <option value="Cuento">Cuento</option>
+                        <option value="Historia y Ensayo">Historia y Ensayo</option>
+                        <option value="Thriller">Thriller</option>
+                    </select>
+                    <input type="number" id="bookYearInput" placeholder="Año de publicación (Ej: 2024)" min="1500" max="2030" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+
+                <textarea id="bookDescInput" rows="3" required placeholder="Breve descripción o sinopsis *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="submit" id="submitUploadBtn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-peruGold-400 hover:bg-peruGold-300 text-peruBlue-950 font-extrabold text-sm shadow-md">
+                        Publicar en Biblioteca
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL FICHA TÉCNICA Y ACCIONES DE LECTURA ==================== -->
+    <div id="bookDetailModal" class="fixed inset-0 z-50 hidden bg-peruBlue-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-peruGold-400 my-auto">
+            <div class="bg-peruBlue-900 px-5 py-3.5 flex items-center justify-between text-white">
+                <span id="detailBadge" class="px-2.5 py-1 rounded-md bg-peruGold-400 text-peruBlue-950 font-extrabold text-xs uppercase">Género</span>
+                <button id="closeDetailModalBtn" class="w-8 h-8 rounded-lg bg-peruBlue-800 hover:bg-red-600 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row gap-5">
+                <div id="detailCoverBox" class="w-36 sm:w-44 aspect-[2/3] rounded-xl overflow-hidden shadow-md border-2 border-peruBlue-900 shrink-0 mx-auto sm:mx-0 bg-peruBlue-900"></div>
+                <div class="flex-grow space-y-3">
+                    <h2 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-peruBlue-900 leading-tight"></h2>
+                    <p id="detailAuthor" class="text-xs sm:text-sm font-semibold text-peruBlue-700"></p>
+                    <p id="detailDescription" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+
+                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap gap-2.5">
+                        <button id="readPdfBtn" class="px-5 py-3 rounded-xl bg-peruGold-400 hover:bg-peruGold-300 text-peruBlue-950 font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open-reader"></i> <span>Leer Vista Rápida</span>
+                        </button>
+                        <a id="externalWebBookLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-3 rounded-xl bg-peruBlue-900 hover:bg-peruBlue-800 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-globe"></i> <span>Abrir Obra en la Web</span>
+                        </a>
+                        <button id="toggleReadDetailBtn" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>Marcar como leído</span>
+                        </button>
+                        <button id="deleteCloudBookBtn" class="hidden px-4 py-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i> <span>Eliminar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visor PDF / Editorial -->
+    <div id="pdfReaderModal" class="fixed inset-0 z-50 hidden bg-peruBlue-950 flex flex-col">
+        <div class="bg-peruBlue-900 text-white px-3 sm:px-4 py-3 flex items-center justify-between gap-2 border-b-2 border-peruGold-400">
+            <h3 id="readerTitle" class="font-bold text-xs sm:text-base truncate">Leyendo documento...</h3>
+            <div class="flex items-center gap-2 shrink-0">
+                <a id="readerExternalTabLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-peruGold-400 text-peruBlue-950 font-bold text-xs">
+                    <i class="fa-solid fa-up-right-from-square mr-1"></i>Web Oficial
+                </a>
+                <button id="closeReaderBtn" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-xs">Cerrar</button>
+            </div>
+        </div>
+        <iframe id="pdfIframe" class="w-full flex-grow bg-slate-900 hidden" src=""></iframe>
+        <div id="editorialReaderWrapper" class="hidden flex-grow bg-amber-50 overflow-y-auto p-4 sm:p-6">
+            <div id="editorialBookBody" class="max-w-3xl mx-auto bg-white p-5 sm:p-8 rounded-2xl shadow-lg border-2 border-peruGold-400 space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL AUTENTICACIÓN (GOOGLE, INVITADO O ADMIN) ==================== -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-peruBlue-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-peruGold-400 my-auto">
+            <div class="bg-peruBlue-900 px-5 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-peruGold-400 text-peruBlue-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-cultural font-bold text-base leading-none">QHAPAQ <span class="text-peruGold-400">LIBROS</span></h3>
+                        <span class="text-[11px] text-blue-200">Identificación de Lector / Administrador</span>
+                    </div>
+                </div>
+                <button id="closeAuthModalBtn" class="w-8 h-8 rounded-lg bg-peruBlue-800 hover:bg-red-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="text-center">
+                    <h4 class="text-lg sm:text-xl font-extrabold text-peruBlue-900">Bienvenido a la Biblioteca Virtual</h4>
+                    <p class="text-xs text-slate-600 mt-1">
+                        Accede con <strong>Google</strong> o como <strong>Invitado</strong> para leer y marcar tus libros completados.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button id="googleLoginBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-peruBlue-900 hover:bg-peruBlue-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-google text-peruGold-400 text-base"></i>
+                        <span>Continuar con Google</span>
+                    </button>
+
+                    <button id="guestLoginBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-peruGold-400 hover:bg-peruGold-300 text-peruBlue-950 font-extrabold text-sm shadow transition flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-user-secret text-base"></i>
+                        <span>Entrar como Invitado</span>
+                    </button>
+                </div>
+
+                <div class="relative flex py-1.5 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-3 text-[11px] font-extrabold uppercase text-peruBlue-800 flex items-center gap-1">
+                        <i class="fa-solid fa-shield-halved text-peruGold-500"></i> Acceso Administrador
+                    </span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+
+                <form id="adminLoginForm" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-peruBlue-900 mb-1">Correo Administrador</label>
+                        <input type="email" id="adminEmailInput" required placeholder="admin@gmail.com"
+                               class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-peruBlue-700">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-peruBlue-900 mb-1">Contraseña</label>
+                        <input type="password" id="adminPasswordInput" required placeholder="•••••••••"
+                               class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-peruBlue-700">
+                    </div>
+                    <button type="submit" id="adminLoginSubmitBtn" class="w-full py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock-open"></i>
+                        <span>Ingresar como Administrador</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Punto de entrada TypeScript -->
+    <script type="module" src="./app.ts"></script>
+</body>
+</html>

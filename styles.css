@@ -1,0 +1,61 @@
+/* Fondo con iconografía ancestral peruana (Chacana Inca, Moche, Nazca y Paracas) */
+body {
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230D3B66' stroke-opacity='0.045' stroke-width='1.5'%3E%3C!-- Chacana (Cruz Andina) --%3E%3Cpath d='M25 10h10v10h10v10H35v10H25V30H15V20h10V10z'/%3E%3Crect x='27' y='22' width='6' height='6'/%3E%3C!-- Motivo escalonado Moche / Chavín --%3E%3Cpath d='M75 15h20v6h-14v6h-6v6h-6V15h6z'/%3E%3Cpath d='M105 45H85v-6h14v-6h6v-6h6v18h-6z'/%3E%3C!-- Espiral Nazca / Olas Chimú --%3E%3Cpath d='M15 80c0-8.284 6.716-15 15-15s15 6.716 15 15-6.716 15-15 15c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10'/%3E%3C!-- Rombo concéntrico Paracas --%3E%3Cpolygon points='90,70 105,85 90,100 75,85'/%3E%3Cpolygon points='90,77 98,85 90,93 82,85'/%3E%3Ccircle cx='90' cy='85' r='2' fill='%23F59E0B' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Guarda decorativa estilo Tiahuanaco / Inca */
+.inca-border {
+    background-image: repeating-linear-gradient(
+        90deg,
+        #FBBF24 0px,
+        #FBBF24 12px,
+        #0D3B66 12px,
+        #0D3B66 16px,
+        #ffffff 16px,
+        #ffffff 20px,
+        #0D3B66 20px,
+        #0D3B66 24px
+    );
+    height: 6px;
+}
+
+/* Tarjeta dinámica estilo TuMangaOnline (TMO) */
+.tmo-card {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.tmo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px -5px rgba(13, 59, 102, 0.22), 0 8px 10px -6px rgba(251, 191, 36, 0.2);
+}
+
+.tmo-card .tmo-synopsis {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+}
+
+.tmo-card:hover .tmo-synopsis {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Barra de desplazamiento personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0D3B66;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1e40af;
+}

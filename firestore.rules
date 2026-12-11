@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Colección principal de libros
+    match /libros_peru/{bookId} {
+      allow read: if true;
+      allow create: if request.resource.data.title is string
+                    && request.resource.data.title.size() > 0
+                    && request.resource.data.author is string
+                    && request.resource.data.category is string;
+      allow update, delete: if true;
+    }
+
+    // Progreso de libros leídos por cada usuario autenticado
+    match /usuarios_lecturas/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
